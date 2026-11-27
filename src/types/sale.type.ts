@@ -1,4 +1,4 @@
-export type SaleStatus = 'approved' | 'pending' | 'refused';
+export type SaleStatus = 'pending' | 'approved' | 'refused' | 'cancelled' | 'chargeback';
 
 // Interface para os dados que chegam do webhook 
 export interface CreateSale {
@@ -16,6 +16,6 @@ export interface SaleResponse {
   customerEmail: string;
   amount: number;
   currency: string;
-  status: string;
+  status: SaleStatus;
   receivedAt: Date;
 }
